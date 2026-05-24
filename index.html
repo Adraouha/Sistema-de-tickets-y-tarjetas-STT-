@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Sistema de tickets de cine y tarjetas de mascotas – genera tu entrada personalizada y la tarjeta de tu mascota." />
+  <title>STT – Tickets y Tarjetas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header class="site-header">
+    <h1 class="logo">STT – Tickets y Tarjetas</h1>
+    <nav class="nav" id="mainNav">
+      <button class="nav-btn active" data-section="ticket" id="navTicket">
+        Compra tu entrada al Cine
+      </button>
+      <button class="nav-btn" data-section="mascota" id="navMascota">
+        Crear tarjeta de tu mascota
+      </button>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════ MÓDULO 1 – TICKET DE CINE ═══════════════════ -->
+  <section class="module active" id="sectionTicket">
+    <div class="module-inner">
+
+      <!-- Formulario -->
+      <div class="form-card" id="ticketFormCard">
+        <h2 class="form-title">Compra tu entrada</h2>
+        <p class="form-subtitle">Completa la entrada con tus datos</em></p>
+
+        <form id="ticketForm" autocomplete="off">
+          <div class="field">
+            <label for="ticketPelicula">Película</label>
+            <input type="text" id="ticketPelicula" placeholder="Ej. El señor de los anillos" required />
+          </div>
+          <div class="field">
+            <label for="ticketNombre">Nombre</label>
+            <input type="text" id="ticketNombre" placeholder="Ej. María García" required />
+          </div>
+          <div class="field">
+            <label for="ticketFecha">Fecha de la función</label>
+            <input type="date" id="ticketFecha" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ticketFila">Fila</label>
+              <input type="text" id="ticketFila" placeholder="Ej. F" maxlength="3" required />
+            </div>
+            <div class="field">
+              <label for="ticketAsiento">Asiento</label>
+              <input type="number" id="ticketAsiento" placeholder="Ej. 12" min="1" max="99" required />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="btnGenerarTicket">
+              Generar la entrada
+            </button>
+            <button type="button" class="btn-secondary" id="btnResetTicket">
+              Limpiar formulario
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Ticket visual -->
+      <div class="ticket-wrapper" id="ticketWrapper">
+        <div class="ticket-container">
+          <div class="ticket" id="ticketPreview">
+            <!-- Parte principal -->
+            <div class="ticket-main">
+              <div class="ticket-header-area">
+                <div class="ticket-cinema-name">CINEMA ROYAL</div>
+                <div class="ticket-stars">★ ★ ★ ★ ★</div>
+              </div>
+              <div class="ticket-body">
+                <div class="ticket-field ticket-field-movie">
+                  <span class="ticket-label">PELÍCULA</span>
+                  <span class="ticket-value ticket-movie" id="tPelicula">— — —</span>
+                </div>
+                <div class="ticket-field">
+                  <span class="ticket-label">NOMBRE</span>
+                  <span class="ticket-value" id="tNombre">— — —</span>
+                </div>
+                <div class="ticket-field">
+                  <span class="ticket-label">FECHA</span>
+                  <span class="ticket-value" id="tFecha">— — —</span>
+                </div>
+                <div class="ticket-row-seat">
+                  <div class="ticket-field">
+                    <span class="ticket-label">FILA</span>
+                    <span class="ticket-value big" id="tFila">—</span>
+                  </div>
+                  <div class="ticket-field">
+                    <span class="ticket-label">ASIENTO</span>
+                    <span class="ticket-value big" id="tAsiento">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ticket-footer">
+                <span>Nº entrada</span>
+                <span class="numero-de-entrada" id="tEntrada">— — — — —</span>
+              </div>
+            </div>
+            <!-- Talón -->
+            <div class="ticket-stub">
+              <div class="stub-cinema">CINEMA<br />ROYAL</div>
+              <div class="stub-seat">
+                <span class="stub-label">FILA</span>
+                <span class="stub-value" id="tFilaStub">—</span>
+              </div>
+              <div class="stub-seat">
+                <span class="stub-label">ASIENTO</span>
+                <span class="stub-value" id="tAsientoStub">—</span>
+              </div>
+            </div>
+          </div>
+          <!-- Botones de Acción -->
+          <div class="ticket-actions hidden" id="ticketActions">
+            <button class="btn-action" id="btnPrintTicket" type="button">
+             Imprimir Entrada
+            </button>
+            <button class="btn-action" id="btnDownloadTicket" type="button">
+               Descargar Imagen
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MÓDULO 2 – TARJETA DE MASCOTA ═══════════════════ -->
+  <section class="module" id="sectionMascota">
+    <div class="module-inner">
+
+      <!-- Formulario -->
+      <div class="form-card" id="petFormCard">
+        <h2 class="form-title">Datos de tu mascota</h2>
+        <p class="form-subtitle">Completa los datos y genera la tarjeta</p>
+
+        <form id="petForm" autocomplete="off">
+          <div class="field field-photo">
+            <label for="petFoto">Foto de la mascota</label>
+            <input type="file" id="petFoto" accept="image/jpeg,image/png,image/webp,image/gif" />
+            <p class="field-hint">JPG, PNG o WebP · máx. 2 MB. Si no subes foto, se usará el emoji del tipo.</p>
+            <div class="photo-preview" id="petFotoPreview">
+              <span class="photo-placeholder" id="petFotoPlaceholder">Vista previa de la foto</span>
+              <img id="petFotoPreviewImg" class="photo-preview-img hidden" alt="Vista previa de tu mascota" />
+              <button type="button" class="btn-remove-photo hidden" id="btnQuitarFoto">Quitar foto</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="petNombre">Nombre de la mascota</label>
+            <input type="text" id="petNombre" placeholder="Ej. Luna" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="petChip">Nº de identificación</label>
+              <input type="text" id="petChip" placeholder="Ej. 985112345678901" required
+                pattern="[A-Za-z0-9]{6,20}" title="Entre 6 y 20 caracteres alfanuméricos" />
+            </div>
+            <div class="field">
+              <label for="petRaza">Raza</label>
+              <input type="text" id="petRaza" placeholder="Ej. Labrador" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="petTipo">Tipo de animal</label>
+            <select id="petTipo" required>
+              <option value="">Selecciona…</option>
+              <option value="Perro" data-emoji="🐶">Perro/a</option>
+              <option value="Gato" data-emoji="🐱">Gato/a</option>
+              <option value="Conejo" data-emoji="🐰">Conejo/a</option>
+              <option value="Hámster" data-emoji="🐹">Hámster</option>
+              <option value="Ave" data-emoji="🐦">Ave</option>
+              <option value="Tortuga" data-emoji="🐢">Tortuga</option>
+              <option value="Pez" data-emoji="🐠">Pez</option>
+              <option value="Reptil" data-emoji="🦎">Reptil</option>
+              <option value="Otro" data-emoji="🐾">Otro</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="petNacimiento">Fecha de nacimiento</label>
+              <input type="date" id="petNacimiento" required
+                title="La edad se calcula automáticamente a partir de esta fecha" />
+            </div>
+            <div class="field">
+              <label for="petEdad">Edad <span class="label-hint">(automática)</span></label>
+              <input type="number" id="petEdad" class="input-readonly" placeholder="—" min="0" max="50"
+                readonly tabindex="-1" aria-readonly="true" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="petColor">Color</label>
+            <input type="text" id="petColor" placeholder="Ej. Marrón" required />
+          </div>
+          <div class="field">
+            <label for="petDueno">Tu nombre (dueño/a)</label>
+            <input type="text" id="petDueno" placeholder="Ej. Carlos" required />
+          </div>
+          <div class="field">
+            <label for="petComida">Comida favorita</label>
+            <input type="text" id="petComida" placeholder="Ej. Pollo" required />
+          </div>
+          <div class="field">
+            <label for="petHabilidad">Habilidad especial</label>
+            <input type="text" id="petHabilidad" placeholder="Ej. Dar la patita" required />
+          </div>
+          <div class="field">
+            <label for="petDescripcion">Descripción personal <span class="label-hint">(opcional)</span></label>
+            <textarea id="petDescripcion" rows="3" maxlength="280"
+              placeholder="Cuéntanos algo especial sobre tu mascota: personalidad, anécdotas…"></textarea>
+            <span class="char-counter" id="petDescripcionCounter">0 / 280</span>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary btn-pet" id="btnGenerarTarjeta">
+              Crear tarjeta de tu mascota
+            </button>
+            <button type="button" class="btn-secondary" id="btnResetPet">
+              Limpiar formulario
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tarjeta visual -->
+      <div class="pet-card-wrapper" id="petCardWrapper">
+        <!-- Texto con huecos (plantilla visible antes de generar) -->
+        <div class="template-preview" id="templatePreview">
+          <h3>Sobre tu mascota</h3>
+          <p class="template-text">
+            ¡Hola! Me llamo <span class="blank" id="blankNombre">..........</span> y soy un/a
+            <span class="blank" id="blankTipo">..........</span>, raza
+            <span class="blank" id="blankRaza">..........</span>, de color
+            <span class="blank" id="blankColor">..........</span>. Mi chip es
+            <span class="blank" id="blankChip">..........</span>. Nací el
+            <span class="blank" id="blankNacimiento">..........</span> y tengo
+            <span class="blank" id="blankEdad">..........</span> año(s). Mi humano favorito es
+            <span class="blank" id="blankDueno">..........</span>. Mi comida favorita es
+            <span class="blank" id="blankComida">..........</span> y mi habilidad especial es
+            <span class="blank" id="blankHabilidad">..........</span>.
+            <span class="blank-desc-wrap" id="blankDescWrap"> Además, <span class="blank" id="blankDescripcion">..........</span>.</span>
+            Soy tu compañero/a fiel.
+          </p>
+        </div>
+
+        <!-- Tarjeta generada (formato DNI) -->
+        <div class="pet-card pet-card-dni hidden" id="petCard">
+          <header class="dni-header">
+            <div class="dni-header-text">
+              <span class="dni-country">STT - TARJETA DE IDENTIFICACIÓN</span>
+              <span class="dni-doc-title">Identificación de mascotas</span>
+            </div>
+            <div class="dni-emblem" aria-hidden="true">🐾</div>
+          </header>
+          <div class="dni-main">
+            <div class="dni-photo-wrap">
+              <div class="pet-avatar dni-photo" id="petAvatar">
+                <img id="petAvatarImg" class="pet-avatar-img hidden" alt="" />
+                <span id="petAvatarEmoji" class="pet-avatar-emoji">🐾</span>
+              </div>
+            </div>
+            <div class="dni-fields">
+              <div class="dni-field dni-field--wide">
+                <span class="dni-label">Nombre</span>
+                <span class="dni-value dni-value--name" id="pcNombre">—</span>
+              </div>
+              <div class="dni-field dni-field--wide">
+                <span class="dni-label">Nº documento</span>
+                <span class="dni-value dni-value--doc" id="pcChip">—</span>
+              </div>
+              <div class="dni-field">
+                <span class="dni-label">Fecha nac.</span>
+                <span class="dni-value" id="pcNacimiento">—</span>
+              </div>
+              <div class="dni-field">
+                <span class="dni-label">Edad</span>
+                <span class="dni-value" id="pcEdad">—</span>
+              </div>
+              <div class="dni-field">
+                <span class="dni-label">Especie</span>
+                <span class="dni-value" id="pcTipo">—</span>
+              </div>
+              <div class="dni-field">
+                <span class="dni-label">Raza</span>
+                <span class="dni-value" id="pcRaza">—</span>
+              </div>
+              <div class="dni-field">
+                <span class="dni-label">Color</span>
+                <span class="dni-value" id="pcColor">—</span>
+              </div>
+              <div class="dni-field">
+                <span class="dni-label">Tutor/a</span>
+                <span class="dni-value" id="pcDueno">—</span>
+              </div>
+            </div>
+          </div>
+          <footer class="dni-footer">
+            <span class="dni-valid">Válido · STT</span>
+            <span class="dni-mrz" id="pcMrz">IDESP&lt;&lt;MASCOTA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span>
+          </footer>
+        </div>
+
+        <div class="card-actions hidden" id="petActions">
+          <button class="btn-action" id="btnPrintPet" type="button">
+            Imprimir tarjeta
+          </button>
+          <button class="btn-action" id="btnDownloadPet" type="button">
+            Descargar imagen
+          </button>
+         
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>STT — Sistema de Tickets y Tarjetas · IronHack</p>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
